@@ -1,0 +1,23 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
+  "license": "MIT",
+  "id": "local.php-snippets",
+  "name": "PHP & Laravel Backend Snippets",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "Code snippets for PHP 8.x, Laravel Backend API, and PHPUnit.",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "php",
+        "path": "snippets/php.json"
+      },
+      {
+        "language": "php",
+        "path": "snippets/laravel.json"
+      }
+    ]
+  }
+}

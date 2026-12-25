@@ -1,0 +1,361 @@
+{
+  "PHP Strict File Header": {
+    "prefix": [
+      "php"
+    ],
+    "body": [
+      "<?php",
+      "",
+      "declare(strict_types=1);",
+      "",
+      "$0"
+    ],
+    "description": "PHP opening tag with declare(strict_types=1)"
+  },
+  "Namespace": {
+    "prefix": [
+      "ns"
+    ],
+    "body": [
+      "namespace ${1:App\\Services};",
+      "",
+      "$0"
+    ],
+    "description": "Namespace declaration"
+  },
+  "Class": {
+    "prefix": [
+      "cls"
+    ],
+    "body": [
+      "class ${1:ClassName}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "PHP class"
+  },
+  "Final Class": {
+    "prefix": [
+      "fcls"
+    ],
+    "body": [
+      "final class ${1:ClassName}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "PHP final class"
+  },
+  "Final Readonly Class": {
+    "prefix": [
+      "rcls"
+    ],
+    "body": [
+      "final readonly class ${1:DtoName}",
+      "{",
+      "\tpublic function __construct(",
+      "\t\tpublic ${2:string} \\$${3:value},",
+      "\t) {}",
+      "}$0"
+    ],
+    "description": "PHP 8.2+ final readonly class (DTO/Value Object)"
+  },
+  "Interface": {
+    "prefix": [
+      "iface"
+    ],
+    "body": [
+      "interface ${1:InterfaceName}",
+      "{",
+      "\tpublic function ${2:handle}(${3}): ${4:void};",
+      "}$0"
+    ],
+    "description": "PHP interface"
+  },
+  "Trait": {
+    "prefix": [
+      "trait"
+    ],
+    "body": [
+      "trait ${1:TraitName}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "PHP trait"
+  },
+  "Backed Enum": {
+    "prefix": [
+      "enum"
+    ],
+    "body": [
+      "enum ${1:Status}: ${2:string}",
+      "{",
+      "\tcase ${3:Pending} = '${4:pending}';",
+      "\t$0",
+      "}"
+    ],
+    "description": "PHP 8.1+ backed enum"
+  },
+  "Constructor Property Promotion": {
+    "prefix": [
+      "ctor"
+    ],
+    "body": [
+      "public function __construct(",
+      "\tprivate readonly ${1:Dependency} \\$${2:dependency},",
+      ") {",
+      "\t$0",
+      "}"
+    ],
+    "description": "PHP 8.1+ constructor with readonly promoted property"
+  },
+  "Public Method": {
+    "prefix": [
+      "pubf"
+    ],
+    "body": [
+      "public function ${1:methodName}(${2}): ${3:void}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Public method with return type"
+  },
+  "Protected Method": {
+    "prefix": [
+      "prof"
+    ],
+    "body": [
+      "protected function ${1:methodName}(${2}): ${3:void}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Protected method with return type"
+  },
+  "Private Method": {
+    "prefix": [
+      "prif"
+    ],
+    "body": [
+      "private function ${1:methodName}(${2}): ${3:void}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Private method with return type"
+  },
+  "Public Static Method": {
+    "prefix": [
+      "pubsf"
+    ],
+    "body": [
+      "public static function ${1:methodName}(${2}): ${3:self}",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "Public static method"
+  },
+  "Arrow Function": {
+    "prefix": [
+      "fn"
+    ],
+    "body": [
+      "fn (${1:mixed \\$item}) => ${2:\\$item}$0"
+    ],
+    "description": "PHP arrow function"
+  },
+  "Closure": {
+    "prefix": [
+      "func"
+    ],
+    "body": [
+      "function (${1}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Anonymous closure function"
+  },
+  "If Statement": {
+    "prefix": [
+      "if"
+    ],
+    "body": [
+      "if (${1:condition}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "If block"
+  },
+  "If Else Statement": {
+    "prefix": [
+      "ife"
+    ],
+    "body": [
+      "if (${1:condition}) {",
+      "\t$2",
+      "} else {",
+      "\t$0",
+      "}"
+    ],
+    "description": "If-else block"
+  },
+  "Foreach Value": {
+    "prefix": [
+      "fe"
+    ],
+    "body": [
+      "foreach (\\$${1:items} as \\$${2:item}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Foreach loop over values"
+  },
+  "Foreach Key Value": {
+    "prefix": [
+      "fek"
+    ],
+    "body": [
+      "foreach (\\$${1:items} as \\$${2:key} => \\$${3:value}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Foreach loop with key and value"
+  },
+  "For Index Loop": {
+    "prefix": [
+      "fori"
+    ],
+    "body": [
+      "for (\\$${1:i} = 0; \\$$1 < ${2:count}; \\$$1++) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Counting for loop"
+  },
+  "Match Expression": {
+    "prefix": [
+      "match"
+    ],
+    "body": [
+      "match (\\$${1:value}) {",
+      "\t${2:'a'} => ${3:1},",
+      "\tdefault => ${4:null},",
+      "};$0"
+    ],
+    "description": "PHP 8+ match expression"
+  },
+  "Try Catch": {
+    "prefix": [
+      "try"
+    ],
+    "body": [
+      "try {",
+      "\t$1",
+      "} catch (${2:\\Throwable} \\$${3:e}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Try-catch block"
+  },
+  "Try Catch Finally": {
+    "prefix": [
+      "tryf"
+    ],
+    "body": [
+      "try {",
+      "\t$1",
+      "} catch (${2:\\Throwable} \\$${3:e}) {",
+      "\t$4",
+      "} finally {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Try-catch-finally block"
+  },
+  "Throw Exception": {
+    "prefix": [
+      "throw"
+    ],
+    "body": [
+      "throw new ${1:\\RuntimeException}('${2:Error message}');$0"
+    ],
+    "description": "Throw a new exception"
+  },
+  "Array Map": {
+    "prefix": [
+      "amap"
+    ],
+    "body": [
+      "array_map(fn (${1:mixed \\$item}) => ${2:\\$item}, \\$${3:items});$0"
+    ],
+    "description": "array_map with arrow function"
+  },
+  "Array Filter": {
+    "prefix": [
+      "afilter"
+    ],
+    "body": [
+      "array_values(array_filter(\\$${1:items}, fn (${2:mixed \\$item}) => ${3:true}));$0"
+    ],
+    "description": "array_filter re-indexed with array_values"
+  },
+  "Var Dump": {
+    "prefix": [
+      "vd"
+    ],
+    "body": [
+      "var_dump(\\$${1:var});$0"
+    ],
+    "description": "var_dump debug output"
+  },
+  "Dump and Die": {
+    "prefix": [
+      "dd"
+    ],
+    "body": [
+      "dd(\\$${1:var});$0"
+    ],
+    "description": "Dump and die (Laravel/Symfony VarDumper)"
+  },
+  "PHPUnit Test Method": {
+    "prefix": [
+      "ptest"
+    ],
+    "body": [
+      "public function test_${1:it_works}(): void",
+      "{",
+      "\t$0",
+      "}"
+    ],
+    "description": "PHPUnit test method"
+  },
+  "PHPUnit setUp Method": {
+    "prefix": [
+      "psetup"
+    ],
+    "body": [
+      "protected function setUp(): void",
+      "{",
+      "\tparent::setUp();",
+      "",
+      "\t$0",
+      "}"
+    ],
+    "description": "PHPUnit setUp lifecycle method"
+  },
+  "PHPUnit Expect Exception": {
+    "prefix": [
+      "pexp"
+    ],
+    "body": [
+      "\\$this->expectException(${1:\\RuntimeException}::class);",
+      "\\$this->expectExceptionMessage('${2:message}');",
+      "$0"
+    ],
+    "description": "PHPUnit expectException assertion"
+  }
+}

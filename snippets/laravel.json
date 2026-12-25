@@ -1,0 +1,376 @@
+{
+  "Laravel API Route": {
+    "prefix": [
+      "lroute"
+    ],
+    "body": [
+      "Route::${1:get}('${2:/items}', [${3:ItemController}::class, '${4:index}'])->name('${5:items.index}');$0"
+    ],
+    "description": "Laravel route definition"
+  },
+  "Laravel Route Group": {
+    "prefix": [
+      "lgroup"
+    ],
+    "body": [
+      "Route::prefix('${1:v1}')",
+      "\t->middleware([${2:'auth:sanctum'}])",
+      "\t->group(function (): void {",
+      "\t\t$0",
+      "\t});"
+    ],
+    "description": "Laravel route group with prefix and middleware"
+  },
+  "Laravel API Controller": {
+    "prefix": [
+      "lctrl"
+    ],
+    "body": [
+      "<?php",
+      "",
+      "declare(strict_types=1);",
+      "",
+      "namespace App\\Http\\Controllers${1:};",
+      "",
+      "use App\\Http\\Controllers\\Controller;",
+      "use Illuminate\\Http\\JsonResponse;",
+      "use Illuminate\\Http\\Request;",
+      "",
+      "final class ${2:ItemController} extends Controller",
+      "{",
+      "\tpublic function ${3:index}(Request \\$request): JsonResponse",
+      "\t{",
+      "\t\t$0",
+      "\t\treturn response()->json(['data' => []]);",
+      "\t}",
+      "}"
+    ],
+    "description": "Laravel API Controller boilerplate"
+  },
+  "Laravel Form Request": {
+    "prefix": [
+      "lreq"
+    ],
+    "body": [
+      "<?php",
+      "",
+      "declare(strict_types=1);",
+      "",
+      "namespace App\\Http\\Requests${1:};",
+      "",
+      "use Illuminate\\Foundation\\Http\\FormRequest;",
+      "",
+      "final class ${2:StoreItemRequest} extends FormRequest",
+      "{",
+      "\tpublic function authorize(): bool",
+      "\t{",
+      "\t\treturn true;",
+      "\t}",
+      "",
+      "\t/**",
+      "\t * @return array<string, mixed>",
+      "\t */",
+      "\tpublic function rules(): array",
+      "\t{",
+      "\t\treturn [",
+      "\t\t\t'${3:name}' => ['required', 'string', 'max:255'],",
+      "\t\t\t$0",
+      "\t\t];",
+      "\t}",
+      "}"
+    ],
+    "description": "Laravel FormRequest class"
+  },
+  "Laravel JsonResource": {
+    "prefix": [
+      "lres"
+    ],
+    "body": [
+      "<?php",
+      "",
+      "declare(strict_types=1);",
+      "",
+      "namespace App\\Http\\Resources${1:};",
+      "",
+      "use Illuminate\\Http\\Request;",
+      "use Illuminate\\Http\\Resources\\Json\\JsonResource;",
+      "",
+      "final class ${2:ItemResource} extends JsonResource",
+      "{",
+      "\t/**",
+      "\t * @return array<string, mixed>",
+      "\t */",
+      "\tpublic function toArray(Request \\$request): array",
+      "\t{",
+      "\t\treturn [",
+      "\t\t\t'id' => \\$this->id,",
+      "\t\t\t$0",
+      "\t\t];",
+      "\t}",
+      "}"
+    ],
+    "description": "Laravel JsonResource class"
+  },
+  "Laravel JSON Response": {
+    "prefix": [
+      "ljson"
+    ],
+    "body": [
+      "return response()->json([",
+      "\t'data' => ${1:\\$data},",
+      "], ${2:200});$0"
+    ],
+    "description": "Return JSON response"
+  },
+  "Laravel Service Class": {
+    "prefix": [
+      "lsvc"
+    ],
+    "body": [
+      "<?php",
+      "",
+      "declare(strict_types=1);",
+      "",
+      "namespace App\\Services${1:};",
+      "",
+      "final class ${2:ItemService}",
+      "{",
+      "\tpublic function __construct(",
+      "\t\t$3",
+      "\t) {}",
+      "",
+      "\tpublic function ${4:execute}(${5}): ${6:array}",
+      "\t{",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Laravel backend Service class"
+  },
+  "Laravel Eloquent Model": {
+    "prefix": [
+      "lmodel"
+    ],
+    "body": [
+      "<?php",
+      "",
+      "declare(strict_types=1);",
+      "",
+      "namespace App\\Models;",
+      "",
+      "use Illuminate\\Database\\Eloquent\\Model;",
+      "",
+      "final class ${1:Item} extends Model",
+      "{",
+      "\tprotected \\$table = '${2:items}';",
+      "",
+      "\tprotected \\$fillable = [",
+      "\t\t'${3:name}',",
+      "\t];",
+      "",
+      "\t/**",
+      "\t * @return array<string, string>",
+      "\t */",
+      "\tprotected function casts(): array",
+      "\t{",
+      "\t\treturn [",
+      "\t\t\t$0",
+      "\t\t];",
+      "\t}",
+      "}"
+    ],
+    "description": "Laravel Eloquent Model boilerplate"
+  },
+  "Eloquent hasMany Relation": {
+    "prefix": [
+      "lhasm"
+    ],
+    "body": [
+      "public function ${1:items}(): HasMany",
+      "{",
+      "\treturn \\$this->hasMany(${2:Item}::class${3:, '${4:parent_id}'});",
+      "}$0"
+    ],
+    "description": "Eloquent hasMany relationship"
+  },
+  "Eloquent belongsTo Relation": {
+    "prefix": [
+      "lbel"
+    ],
+    "body": [
+      "public function ${1:parent}(): BelongsTo",
+      "{",
+      "\treturn \\$this->belongsTo(${2:ParentModel}::class${3:, '${4:parent_id}'});",
+      "}$0"
+    ],
+    "description": "Eloquent belongsTo relationship"
+  },
+  "Eloquent Local Scope": {
+    "prefix": [
+      "lscope"
+    ],
+    "body": [
+      "public function scope${1:Active}(Builder \\$query${2:}): Builder",
+      "{",
+      "\treturn \\$query->where('${3:active}', ${4:true});",
+      "}$0"
+    ],
+    "description": "Eloquent local query scope"
+  },
+  "Laravel DB Transaction": {
+    "prefix": [
+      "ltx"
+    ],
+    "body": [
+      "DB::transaction(function () use (${1:\\$payload}): ${2:void} {",
+      "\t$0",
+      "});"
+    ],
+    "description": "Database transaction closure"
+  },
+  "Laravel DB Select": {
+    "prefix": [
+      "lselect"
+    ],
+    "body": [
+      "\\$${1:rows} = DB::select(",
+      "\t\"${2:SELECT * FROM items WHERE id = :id}\",",
+      "\t['${3:id}' => ${4:\\$id}],",
+      ");$0"
+    ],
+    "description": "Parameterized DB::select query"
+  },
+  "Laravel Migration Schema Create": {
+    "prefix": [
+      "lmig"
+    ],
+    "body": [
+      "Schema::create('${1:items}', function (Blueprint \\$table): void {",
+      "\t\\$table->id();",
+      "\t\\$table->string('${2:name}');",
+      "\t$0",
+      "\t\\$table->timestamps();",
+      "});"
+    ],
+    "description": "Schema::create table migration"
+  },
+  "Laravel Cache Remember": {
+    "prefix": [
+      "lcache"
+    ],
+    "body": [
+      "\\$${1:result} = Cache::remember('${2:cache_key}', ${3:300}, function () {",
+      "\treturn $0;",
+      "});"
+    ],
+    "description": "Cache::remember with TTL in seconds"
+  },
+  "Laravel Log": {
+    "prefix": [
+      "llog"
+    ],
+    "body": [
+      "Log::${1:info}('${2:message}', [",
+      "\t'${3:key}' => ${4:\\$value},",
+      "]);$0"
+    ],
+    "description": "Laravel Log with context array"
+  },
+  "Laravel Request Validate": {
+    "prefix": [
+      "lval"
+    ],
+    "body": [
+      "\\$validated = \\$request->validate([",
+      "\t'${1:field}' => ['required', '${2:string}'],",
+      "\t$0",
+      "]);"
+    ],
+    "description": "Inline request validation"
+  },
+  "Laravel Queued Job": {
+    "prefix": [
+      "ljob"
+    ],
+    "body": [
+      "<?php",
+      "",
+      "declare(strict_types=1);",
+      "",
+      "namespace App\\Jobs;",
+      "",
+      "use Illuminate\\Contracts\\Queue\\ShouldQueue;",
+      "use Illuminate\\Foundation\\Queue\\Queueable;",
+      "",
+      "final class ${1:ProcessItemJob} implements ShouldQueue",
+      "{",
+      "\tuse Queueable;",
+      "",
+      "\tpublic function __construct(",
+      "\t\tprivate readonly ${2:int} \\$${3:itemId},",
+      "\t) {}",
+      "",
+      "\tpublic function handle(): void",
+      "\t{",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Laravel queued job class"
+  },
+  "Laravel Feature Test": {
+    "prefix": [
+      "lftest"
+    ],
+    "body": [
+      "<?php",
+      "",
+      "declare(strict_types=1);",
+      "",
+      "namespace Tests\\Feature${1:};",
+      "",
+      "use Illuminate\\Foundation\\Testing\\RefreshDatabase;",
+      "use Tests\\TestCase;",
+      "",
+      "final class ${2:ItemApiTest} extends TestCase",
+      "{",
+      "\tuse RefreshDatabase;",
+      "",
+      "\tpublic function test_${3:it_returns_items}(): void",
+      "\t{",
+      "\t\t\\$response = \\$this->getJson('${4:/api/items}');",
+      "",
+      "\t\t\\$response->assertOk();",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Laravel API Feature Test class (PHPUnit)"
+  },
+  "Laravel Test getJson": {
+    "prefix": [
+      "lget"
+    ],
+    "body": [
+      "\\$response = \\$this->actingAs(\\$${1:user})",
+      "\t->getJson('${2:/api/items}');",
+      "",
+      "\\$response->assertOk();$0"
+    ],
+    "description": "Authenticated getJson API test request"
+  },
+  "Laravel Test postJson": {
+    "prefix": [
+      "lpost"
+    ],
+    "body": [
+      "\\$response = \\$this->actingAs(\\$${1:user})",
+      "\t->postJson('${2:/api/items}', [",
+      "\t\t'${3:name}' => '${4:Example}',",
+      "\t]);",
+      "",
+      "\\$response->assertCreated();$0"
+    ],
+    "description": "Authenticated postJson API test request"
+  }
+}

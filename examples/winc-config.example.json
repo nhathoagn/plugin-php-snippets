@@ -1,0 +1,27 @@
+{
+  "lsp": {
+    "select": {
+      "php": "intelephense"
+    },
+    "servers": {
+      "intelephense": {
+        "settings": {
+          "intelephense": {
+            "files": {
+              "maxSize": 5000000,
+              "exclude": [
+                "**/.git/**",
+                "**/node_modules/**",
+                "**/storage/**",
+                "**/bootstrap/cache/**"
+              ]
+            },
+            "environment": {
+              "phpVersion": "8.3.0"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "php-laravel-be-snippets",
+  "displayName": "PHP & Laravel Backend Snippets",
+  "description": "Code snippets for PHP 8.x, Laravel Backend API, and PHPUnit (compatible with both Winc and VS Code).",
+  "version": "1.0.0",
+  "publisher": "local",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Snippets"
+  ],
+  "keywords": [
+    "php",
+    "laravel",
+    "phpunit",
+    "snippets",
+    "backend",
+    "winc"
+  ],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "php",
+        "path": "./snippets/php.json"
+      },
+      {
+        "language": "php",
+        "path": "./snippets/laravel.json"
+      }
+    ]
+  }
+}

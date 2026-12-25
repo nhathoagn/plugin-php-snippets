@@ -1,0 +1,8 @@
+plugin.json
+examples/**
+scripts/**
+install.*
+uninstall.*
+.git/**
+.gitignore
+*.vsix
